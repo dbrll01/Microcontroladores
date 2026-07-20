@@ -8,10 +8,15 @@ Cada sketch é pequeno, focado e comentado — pensado para aprendizado e refer�
 ```
 microcontroladores/
 └── arduino/
-    └── geradores_de_onda/   # Geração de formas de onda via PWM (senoidal, triangular, dente de serra, quadrada)
+    ├── geradores_de_onda/            # Geração de formas de onda via PWM (senoidal, triangular, dente de serra, quadrada)
+    └── dsp_maker_codigos_originais/  # Códigos originais do livro "DSP para Comunidade Maker" (PRNG, DFT, FFT, filtro Média Móvel)
 ```
 
-> Novas áreas (DSP, eletrônica de potência, etc.) serão adicionadas como novas subpastas seguindo a mesma lógica.
+A pasta `dsp_maker_codigos_originais` é uma transcrição fiel dos programas-fonte do
+livro "DSP para Comunidade Maker" (Paschoal Molinari Neto, 2025, licença MIT), mantida
+como referência — ver o README da pasta para créditos e detalhes.
+
+> Novas áreas (eletrônica de potência, versões corrigidas/otimizadas dos códigos de DSP, etc.) serão adicionadas como novas subpastas seguindo a mesma lógica.
 
 ## Plataforma
 
