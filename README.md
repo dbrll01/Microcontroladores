@@ -9,7 +9,8 @@ Cada sketch é pequeno, focado e comentado — pensado para aprendizado e refer�
 microcontroladores/
 └── arduino/
     ├── geradores_de_onda/            # Geração de formas de onda via PWM (senoidal, triangular, dente de serra, quadrada)
-    └── dsp_maker_codigos_originais/  # Códigos originais do livro "DSP para Comunidade Maker" (PRNG, DFT, FFT, filtro Média Móvel)
+    ├── dsp_maker_codigos_originais/  # Códigos originais do livro "DSP para Comunidade Maker" (PRNG, DFT, FFT, filtro Média Móvel)
+    └── dsp_maker_adaptacoes_r3/      # Portes das rotinas de DSP para o Arduino UNO R3 (8 bits), com correções de segurança numérica
 ```
 
 A pasta `dsp_maker_codigos_originais` é uma transcrição fiel dos programas-fonte do
