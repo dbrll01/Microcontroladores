@@ -21,7 +21,8 @@ como referência — ver o README da pasta para créditos e detalhes.
 
 Os testes desses códigos (DFT, FFT e Média Móvel), com validação contra NumPy e comparação
 de tempo de execução, estão em [`testes/dsp_maker`](testes/dsp_maker/) — ver o
-[relatório de testes](testes/dsp_maker/RELATORIO_TESTES.md).
+[relatório de testes](testes/dsp_maker/RELATORIO_TESTES.md). Os testes repetidos na placa UNO R4
+real ficam no [histórico de testes](testes/dsp_maker/historico/README.md).
 
 > Novas áreas (eletrônica de potência, versões corrigidas/otimizadas dos códigos de DSP, etc.) serão adicionadas como novas subpastas seguindo a mesma lógica.
 

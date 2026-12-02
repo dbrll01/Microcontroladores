@@ -6,6 +6,9 @@ de Paschoal Molinari Neto (licença MIT), pasta [`arduino/dsp_maker_codigos_orig
 **Testes:** Daniel Brasileiro de Jesus · **Orientação:** Prof. Paschoal Molinari Neto
 **Data:** 02/12/2026 · **Versão do repositório testada:** commit `44a6ae4`
 
+> **Atualização:** a bateria foi repetida na placa UNO R4 real. Ver o
+> [histórico de testes](historico/README.md). Este relatório continua como registro da rodada emulada.
+
 ---
 
 ## 1. Objetivo

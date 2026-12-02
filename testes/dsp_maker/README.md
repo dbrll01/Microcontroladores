@@ -4,7 +4,9 @@ Testes de funcionamento, tempo de execução e validação numérica (contra Num
 **DFT básica (03), DFT otimizada (04), FFT bit-reverse (05) e Média Móvel (06/07)** do livro
 *DSP para Comunidade Maker* (P. Molinari Neto, 2025).
 
-📄 **Relatório completo:** [`RELATORIO_TESTES.md`](RELATORIO_TESTES.md)
+📄 **Relatório emulado (PC e Cortex-M4 no QEMU):** [`RELATORIO_TESTES.md`](RELATORIO_TESTES.md)
+
+🔌 **Testes na placa UNO R4 real:** [`historico/`](historico/README.md)
 
 ## Regra principal
 
@@ -19,11 +21,15 @@ git e com hashes SHA-256.
 testes/dsp_maker/
 ├── RELATORIO_TESTES.md      # relatório com resultados e análise
 ├── executar_testes.py       # roda tudo: compila, testa, mede, gera figuras e JSON
+├── executar_testes_placa.py # a mesma bateria na placa UNO R4 REAL (grava, testa, mede)
+├── relatorio_placa.py       # gera relatório, figuras e o índice do histórico
+├── historico/               # acervo: uma pasta por execução na placa real
 ├── valida_serial_placa.py   # valida o log serial de uma placa UNO R4 real contra o NumPy
 ├── serial_parser.py         # leitura da saída serial dos sketches (usado pelos dois scripts)
 ├── harness/
 │   ├── shim/Arduino.h       # emulação mínima da API Arduino (Serial, micros, analogRead...)
 │   ├── w_03.cpp ... w_07.cpp# wrappers do PC: #include do .ino original
+│   ├── placa/               # executor que roda na placa UNO R4 real
 │   └── arm/                 # execução no Cortex-M4F emulado (QEMU mps2-an386)
 └── resultados/
     ├── resultados.json      # todos os números
@@ -58,7 +64,21 @@ Sem o Cortex-M4:
 python3 executar_testes.py --sem-arm
 ```
 
-## Validando na placa UNO R4 real
+## Bateria completa na placa UNO R4 real
+
+Requisitos: `arduino-cli` com o core `arduino:renesas_uno` e `pip install numpy matplotlib pyserial`.
+O script **grava vários programas na placa**, substituindo o que estiver nela.
+
+```bash
+python executar_testes_placa.py --porta COM5
+```
+
+Dura cerca de 30 minutos e cria `historico/<data>_<hora>_<placa>/` com relatório, figuras, logs e
+`resultados.json`, sem sobrescrever execuções anteriores. Se algo estiver ligado em A0, informe com
+`--entrada-a0 "descrição"`. Comentários manuais vão em `analise.md`, na pasta da execução; depois rode
+`python executar_testes_placa.py --relatorio historico/<pasta>`.
+
+## Validando um log serial avulso da placa
 
 1. Carregue o sketch original (por exemplo, `05_fft_bitreverse.ino`) pela Arduino IDE.
 2. Abra o Serial Monitor a 115200 bps, deixe rodar pelo menos um ciclo completo e salve o

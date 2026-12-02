@@ -1,0 +1,64 @@
+[1] Integridade dos codigos originais
+    originais inalterados no git: True
+[2] Compilando com arduino-cli: arduino:renesas_uno:unor4wifi
+    03_dft_basica: ok, flash 58056 B, RAM 12900 B, avisos: nenhum
+    04_dft_otimizada: ok, flash 58152 B, RAM 12900 B, avisos: nenhum
+    05_fft_bitreverse: ok, flash 59220 B, RAM 19328 B, avisos: nenhum
+    06_filtro_media_movel: ok, flash 52236 B, RAM 6788 B, avisos: nenhum
+    07_media_movel_tempo: ok, flash 52668 B, RAM 6800 B, avisos: nenhum
+[3] Sketches 100 % originais na placa (ADC, esperas e relogio reais)
+    03_dft_basica N=128 ciclos completos=2 erro rel=3.16e-06 SNR=101.6 dB aprovado=True
+    04_dft_otimizada N=128 ciclos completos=3 erro rel=7.07e-08 SNR=129.4 dB aprovado=True
+    05_fft_bitreverse N=128 ciclos completos=2 erro rel=2.02e-07 SNR=133.3 dB aprovado=True
+    06_filtro_media_movel: 6992 amostras, y em [192, 197], taxa real = 233.1 amostras/s (A0: nada conectado (entrada flutuante))
+    07_media_movel_tempo: 42 medicoes, mediana 18384 us (livro 18385)
+[4] DFT basica (03): validacao contra NumPy | INFO sketch=03_dft_basica sizeof(int)=4 sizeof(long)=4 sizeof(float)=4 clock=48000000 gcc=7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]
+    49/49 aprovados; pior erro rel = 1.07e-04
+[5] Tempo e ciclos reais
+    N=   8        641 us         30636 ciclos  livro=662  ciclos/instr=2.37
+    N=  16       2696 us        129286 ciclos  livro=2803  ciclos/instr=2.36
+    N=  32      11013 us        528516 ciclos  livro=11430  ciclos/instr=2.36
+    N=  64     102208 us       4905888 ciclos  livro=104650  ciclos/instr=1.79
+    N= 128     800354 us      38416854 ciclos  livro=815569  ciclos/instr=1.64
+    N= 256    4518553 us     216890430 ciclos  livro=4598355  ciclos/instr=1.60
+    N= 512   21812587 us    1047004030 ciclos  livro=22185840  ciclos/instr=1.58
+[5b] Ciclos por cosf(x)+sinf(x)
+    1:381  3:483  50:475  100:483  119:482  121:517  150:484  190:517  200:479  202:5141  250:4818  400:5147  1000:5141  3200:4815
+[4] DFT otimizada (04): validacao contra NumPy | INFO sketch=04_dft_otimizada sizeof(int)=4 sizeof(long)=4 sizeof(float)=4 clock=48000000 gcc=7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]
+    49/49 aprovados; pior erro rel = 5.92e-07
+[5] Tempo e ciclos reais
+    N=   8        387 us         18438 ciclos  livro=445  ciclos/instr=2.34
+    N=  16       1597 us         76566 ciclos  livro=1837  ciclos/instr=2.34
+    N=  32       6457 us        309832 ciclos  livro=7415  ciclos/instr=2.34
+    N=  64      25906 us       1243352 ciclos  livro=29732  ciclos/instr=2.33
+    N= 128     103726 us       4978730 ciclos  livro=119029  ciclos/instr=2.33
+    N= 256     414979 us      19918858 ciclos  livro=476180  ciclos/instr=2.33
+    N= 512    1659786 us      79669592 ciclos  livro=1904580  ciclos/instr=2.33
+[4] FFT bit-reverse (05): validacao contra NumPy | INFO sketch=05_fft_bitreverse sizeof(int)=4 sizeof(long)=4 sizeof(float)=4 clock=48000000 gcc=7.2.1 20170904 (release) [ARM/embedded-7-branch revision 255204]
+    49/49 aprovados; pior erro rel = 7.83e-07
+[4b] FFT: comportamento fora da faixa de projeto
+    {'N': 8, 'saida_nao_calculada': True}
+    {'N': 48, 'saida_nao_calculada': False, 'erro_rel_max': 1.1192158034767286}
+    {'N': 96, 'saida_nao_calculada': False, 'erro_rel_max': 1.3320853160708073}
+    {'N': 2048, 'saida_nao_calculada': True}
+[5] Tempo e ciclos reais
+    N=  16       2611 us        125209 ciclos  livro=None  ciclos/instr=3.73
+    N=  32       3328 us        159619 ciclos  livro=3340  ciclos/instr=2.32
+    N=  64       6808 us        326699 ciclos  livro=6825  ciclos/instr=2.31
+    N= 128      13968 us        670327 ciclos  livro=14009  ciclos/instr=2.30
+    N= 256      28687 us       1376899 ciclos  livro=28779  ciclos/instr=2.30
+    N= 512      58929 us       2828499 ciclos  livro=59129  ciclos/instr=2.30
+    N=1024     121019 us       5808777 ciclos  livro=121460  ciclos/instr=2.30
+[6] Media Movel (06): exatidao e resposta em frequencia
+    2048 amostras, identico a numpy (inteira) = True, erro medio vs ideal -3.55 LSB [-6.25, -1.00]
+    resposta em frequencia: desvio max x teoria = 0.0030
+[7] Media Movel (07): 100 mil passagens, entrada constante 700
+    mediana 18804 us, y final = 696 (esperado 696)
+relatorio pendente
+[9] Resultados em historico\2026-12-02_2000_unor4wifi
+[5c] Efeito da posicao do codigo na flash (N=128)
+    DFT basica (03)        800343 800420 800344 800422 800342 800424 800344 800419  (variacao 0.0 %)
+    DFT otimizada (04)     105100 103735 105098 103736 105099 103735 105099 103734  (variacao 1.3 %)
+    FFT bit-reverse (05)   13972 13968 13972 13968 13972 13969 13972 13969  (variacao 0.0 %)
+[8] Figuras geradas
+[8] RELATORIO_TESTES.md gerado
