@@ -4,7 +4,7 @@
 **Códigos testados:** transcrição fiel do livro *DSP para Comunidade Maker*, 1ª ed., 2025,
 de Paschoal Molinari Neto (licença MIT), pasta [`arduino/dsp_maker_codigos_originais`](../../../../arduino/dsp_maker_codigos_originais/)
 **Testes:** Daniel Brasileiro de Jesus · **Orientação:** Prof. Paschoal Molinari Neto
-**Data:** 2026-12-02 20:00 a 2026-12-02 20:14 · **Placa:** `arduino:renesas_uno:unor4wifi` · **Versão do repositório:** commit `8238dd1`
+**Data:** 2026-12-02 20:00 a 2026-12-02 20:14 · **Placa:** `arduino:renesas_uno:unor4wifi` · **Versão do repositório:** commit `1e2ab4a`
 
 > Os resultados deste relatório foram **medidos na placa física**. É a repetição, com os mesmos
 > sinais, tamanhos e critérios, da bateria do [relatório emulado](../../RELATORIO_TESTES.md)
