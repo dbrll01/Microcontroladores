@@ -1,0 +1,53 @@
+[1] Integridade dos codigos originais
+    originais inalterados no git: True
+[2] Compilando no PC (g++ -Os, mesmo nivel de otimizacao do core Arduino)
+    03_dft_basica: ok, avisos: nenhum
+    04_dft_otimizada: ok, avisos: nenhum
+    05_fft_bitreverse: ok, avisos: ['unused variable ‘ln’ [-Wunused-variable]', 'unused variable ‘prng_seed’ [-Wunused-variable]']
+    06_filtro_media_movel: ok, avisos: nenhum
+    07_media_movel_tempo: ok, avisos: nenhum
+[2b] Compilando para Cortex-M4F (arm-none-eabi-g++ -Os, FPU simples, newlib)
+    ok: arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009 | QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+[3] Execucao completa dos sketches 03/04/05 (setup + 1 volta de loop)
+    03_dft_basica [pc] N=128 tempos p/ N=[8, 16, 32, 64, 128, 256, 512] erro rel=4.16e-06 aprovado=True
+    03_dft_basica [cortex_m4] N=128 tempos p/ N=[8, 16, 32, 64, 128, 256, 512] erro rel=4.16e-06 aprovado=True
+    04_dft_otimizada [pc] N=128 tempos p/ N=[8, 16, 32, 64, 128, 256, 512] erro rel=8.91e-08 aprovado=True
+    04_dft_otimizada [cortex_m4] N=128 tempos p/ N=[8, 16, 32, 64, 128, 256, 512] erro rel=1.24e-07 aprovado=True
+    05_fft_bitreverse [pc] N=128 tempos p/ N=[32, 64, 128, 256, 512, 1024] erro rel=2.90e-07 aprovado=True
+    05_fft_bitreverse [cortex_m4] N=128 tempos p/ N=[32, 64, 128, 256, 512, 1024] erro rel=2.02e-07 aprovado=True
+[4] Validacao numerica contra NumPy (FFT e DFT direta)
+    Cortex-M4: INFO sizeof(int)=4 sizeof(long)=4 sizeof(float)=4
+    DFT basica (03)        [pc       ] 49/49 casos aprovados; pior erro rel = 1.07e-04
+    DFT basica (03)        [cortex_m4] 49/49 casos aprovados; pior erro rel = 1.07e-04
+    DFT otimizada (04)     [pc       ] 49/49 casos aprovados; pior erro rel = 6.68e-07
+    DFT otimizada (04)     [cortex_m4] 49/49 casos aprovados; pior erro rel = 5.92e-07
+    FFT bit-reverse (05)   [pc       ] 49/49 casos aprovados; pior erro rel = 6.06e-07
+    FFT bit-reverse (05)   [cortex_m4] 49/49 casos aprovados; pior erro rel = 7.83e-07
+[4b] FFT: comportamento fora da faixa de projeto
+    {'N': 8, 'saida_nao_calculada': True}
+    {'N': 48, 'saida_nao_calculada': False, 'erro_rel_max': 975000.6546918368}
+    {'N': 96, 'saida_nao_calculada': False, 'erro_rel_max': 27703.589019702187}
+    {'N': 2048, 'saida_nao_calculada': True}
+[5] Tempo de execucao no PC (mediana de 5 rodadas)
+    N=   8 03=1.13us 04=1.14us numpy_fft=2.72us numpy_dft=6.34us
+    N=  16 03=4.91us 04=4.94us 05=6.01us numpy_fft=2.89us numpy_dft=9.97us
+    N=  32 03=20.52us 04=20.80us 05=12.08us numpy_fft=2.96us numpy_dft=23.41us
+    N=  64 03=85.60us 04=81.25us 05=24.77us numpy_fft=3.19us numpy_dft=111.44us
+    N= 128 03=363.65us 04=339.16us 05=54.08us numpy_fft=3.84us numpy_dft=385.05us
+    N= 256 03=1461.09us 04=1336.76us 05=106.10us numpy_fft=4.58us numpy_dft=1459.65us
+    N= 512 03=5844.05us 04=5326.00us 05=219.20us numpy_fft=6.43us numpy_dft=9943.98us
+    N=1024 05=452.37us numpy_fft=9.63us numpy_dft=48653.36us
+[5b] Instrucoes executadas no Cortex-M4F (QEMU -icount, deterministico)
+    calibracao: 40.000 instrucoes por tick do timer
+    DFT basica (03)        instr(N max)=6.63e+08  ciclos/instr implicito (livro) = 1.61 a 2.46
+    DFT otimizada (04)     instr(N max)=3.42e+07  ciclos/instr implicito (livro) = 2.67 a 2.71
+    FFT bit-reverse (05)   instr(N max)=2.53e+06  ciclos/instr implicito (livro) = 2.30 a 2.33
+    Media Movel (07): 9.01 instrucoes/passagem; livro: 8.82 ciclos/passagem a 48 MHz
+[6] Media Movel (06): exatidao e resposta em frequencia
+    PC: 2048 amostras, identico a numpy (aritmetica inteira) = True, erro vs media ideal: medio -3.55 LSB [-6.25, -1.00]
+    Cortex-M4: identico a numpy (inteira) = True, identico ao PC = True
+    resposta em frequencia: desvio max original x teoria = 0.0030
+[7] Tempo da Media Movel (07): 100 mil passagens por medicao
+    PC: 0.52 ns/passagem (livro UNO R4: 184 ns), y final = 696 (esperado 696)
+[8] Figuras geradas em /home/user/microcontroladores/testes/dsp_maker/resultados/figuras
+[9] Resultados em /home/user/microcontroladores/testes/dsp_maker/resultados/resultados.json

@@ -1,0 +1,4 @@
+ 
+Iniciando o teste de tempo do Filtro MM
+ 116 52 52 57 52 54 56 56 52 52 
+ 52 53 52 52 53
