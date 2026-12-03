@@ -23,6 +23,7 @@ testes/dsp_maker/
 ├── executar_testes.py       # roda tudo: compila, testa, mede, gera figuras e JSON
 ├── executar_testes_placa.py # a mesma bateria na placa UNO R4 REAL (grava, testa, mede)
 ├── relatorio_placa.py       # gera relatório, figuras e o índice do histórico
+├── relatorio_pdf.py         # gera o PDF de uma rodada (Edge/Chrome e pymupdf)
 ├── historico/               # acervo: uma pasta por execução na placa real
 ├── valida_serial_placa.py   # valida o log serial de uma placa UNO R4 real contra o NumPy
 ├── serial_parser.py         # leitura da saída serial dos sketches (usado pelos dois scripts)
